@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMate - Making Everyday Tasks Easier</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #06080d;
+            --bg-image: url('صور/bg-dark.jpeg');
+            --bg-overlay: rgba(6, 8, 13, 0.42);
+            --bg-card: rgba(14, 19, 31, 0.88);
+            --bg-nav: rgba(6, 8, 13, 0.78);
+            --hero-bg: transparent;
+            --reality-bg: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(9, 13, 22, 0.92) 100%);
+            --accent-glow: #38bdf8;
+            --accent-purple: #818cf8;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border-color: #1e293b;
+            --box-bg: rgba(10, 14, 23, 0.85);
+            --logo-blend: screen;
+        }
+
+        /* Light Mode Variables */
+        body.light-mode {
+            --bg-primary: #f4f6f9;
+            --bg-image: url('صور/bg-light.jpeg');
+            --bg-overlay: rgba(255, 255, 255, 0.32);
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --bg-nav: rgba(255, 255, 255, 0.82);
+            --hero-bg: transparent;
+            --reality-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 242, 246, 0.92) 100%);
+            --accent-glow: #0284c7;
+            --accent-purple: #4f46e5;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+            --border-color: #cbd5e1;
+            --box-bg: rgba(248, 250, 252, 0.9);
+            --logo-blend: multiply;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-main);
+            line-height: 1.65;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 50px;
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            background: transparent;
+        }
+
+        .brand-logo img {
+            height: 46px;
+            width: auto;
+            object-fit: contain;
+            background: transparent;
+            mix-blend-mode: var(--logo-blend);
+            filter: contrast(1.12);
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .brand-logo:hover img {
+            transform: scale(1.04);
+        }
+
+        .brand-fallback {
+            display: none;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-glow);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.25s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-glow);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-glow);
+            color: var(--accent-glow);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        header {
+            padding: 125px 20px 75px;
+            text-align: center;
+            background: var(--hero-bg);
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.35s ease;
+        }
+
+        /* Large Center Video Box */
+        .center-showcase-box {
+            position: relative;
+            max-width: 820px;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin: 0 auto 28px;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            background-color: #0b0f19;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.light-mode .center-showcase-box {
+            background-color: #ffffff;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.15);
+        }
+
+        .showcase-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        /* Custom Video Controls Bar */
+        .video-controls-bar {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 10px 20px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .control-btn {
+            background: transparent;
+            border: none;
+            color: #f8fafc;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            transform: scale(1.08);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 95px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .volume-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: none;
+            cursor: pointer;
+        }
+
+        .volume-percent {
+            color: #cbd5e1;
+            font-size: 0.82rem;
+            font-weight: 600;
+            min-width: 36px;
+            text-align: right;
+        }
+
+        header h1 {
+            font-size: 3.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 18px;
+            background: linear-gradient(to right, var(--accent-glow), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.18rem;
+            color: var(--text-muted);
+            max-width: 740px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 45px 20px;
+        }
+
+        /* Reality Check Section */
+        .reality-box {
+            background: var(--reality-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 22px;
+            margin-bottom: 65px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+            padding: 42px;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .reality-text h2 {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            color: var(--accent-glow);
+        }
+
+        .reality-text p {
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            font-size: 1.03rem;
+        }
+
+        .reality-highlight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .reality-highlight-card h3 {
+            color: var(--accent-purple);
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reality-highlight-card ul {
+            list-style: none;
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        .reality-highlight-card ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .reality-highlight-card ul li i {
+            color: var(--accent-glow);
+            margin-top: 4px;
+        }
+
+        /* Cards Grid Section */
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 32px;
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 26px;
+            margin-bottom: 65px;
+        }
+
+        .tool-card {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--accent-glow);
+            box-shadow: 0 14px 28px rgba(56, 189, 248, 0.16);
+        }
+
+        .tool-icon {
+            font-size: 2.3rem;
+            color: var(--accent-glow);
+            margin-bottom: 18px;
+        }
+
+        .tool-card h3 {
+            font-size: 1.45rem;
+            margin-bottom: 10px;
+        }
+
+        .tool-card p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            margin-bottom: 20px;
+        }
+
+        .explore-btn {
+            align-self: flex-start;
+            background: transparent;
+            color: var(--accent-glow);
+            border: 1px solid var(--accent-glow);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .tool-card:hover .explore-btn {
+            background: var(--accent-glow);
+            color: #ffffff;
+        }
+
+        /* Detailed View Section */
+        #detail-view {
+            display: none;
+            position: relative;
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--accent-glow);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 65px;
+            animation: fadeIn 0.35s ease-in-out;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            background: var(--box-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-bottom: 25px;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: var(--accent-glow);
+            color: #ffffff;
+            border-color: var(--accent-glow);
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+
+        .detail-header h2 {
+            font-size: 2.3rem;
+            color: var(--accent-glow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .pricing-badge {
+            background: rgba(56, 189, 248, 0.14);
+            color: var(--accent-glow);
+            border: 1px solid var(--accent-glow);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .detail-content p {
+            font-size: 1.06rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 24px 0;
+        }
+
+        .detail-box {
+            background: var(--box-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        .detail-box h4 {
+            color: var(--accent-purple);
+            font-size: 1.18rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-box ul {
+            padding-left: 20px;
+            color: var(--text-muted);
+        }
+
+        .detail-box ul li {
+            margin-bottom: 8px;
+        }
+
+        .prompt-box {
+            background: var(--box-bg);
+            border-left: 4px solid var(--accent-glow);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 18px 22px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .prompt-box span {
+            display: block;
+            font-weight: 700;
+            color: var(--accent-glow);
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .prompt-box code {
+            color: var(--text-main);
+            font-family: Consolas, monospace;
+            font-size: 0.96rem;
+        }
+
+        .download-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent-glow), var(--accent-purple));
+            color: #ffffff;
+            padding: 13px 26px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 12px;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .download-link:hover {
+            opacity: 0.94;
+            transform: translateY(-2px);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: var(--bg-card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-item h4 {
+            font-size: 1.18rem;
+            color: var(--accent-purple);
+            margin-bottom: 8px;
+        }
+
+        .faq-item p {
+            color: var(--text-muted);
+        }
+
+        footer {
+            background: var(--bg-nav);
+            text-align: center;
+            padding: 36px 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 820px) {
+            .reality-box, .detail-grid { grid-template-columns: 1fr; }
+            nav { padding: 12px 20px; }
+            nav ul { display: none; }
+            header h1 { font-size: 2.25rem; }
+            .reality-box { padding: 26px; }
+            .video-controls-bar { padding: 8px 14px; gap: 10px; bottom: 10px; }
+            .volume-slider { width: 70px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="brand-logo" onclick="goHome()">
+            <img id="navLogoImg" src="صور/logo-dark.jpeg" alt="TaskMate Logo" data-base="صور/logo-dark" onerror="tryNextExt(this, 'navFallback')">
+            <span id="navFallback" class="brand-fallback"><i class="fa-solid fa-bolt"></i> TaskMate</span>
+        </div>
+        <div class="nav-right">
+            <ul>
+                <li><a href="#home" onclick="goHome()">Home</a></li>
+                <li><a href="#reality">Why AI?</a></li>
+                <li><a href="#tools">Top 10 Tools</a></li>
+                <li><a href="#faq">FAQ Guide</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">
+                <i class="fa-solid fa-sun"></i> <span>Light Mode</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header Hero -->
+    <header id="home">
+        <!-- Large Center Video Box -->
+        <div class="center-showcase-box">
+            <video id="showcaseVideo" class="showcase-video" autoplay muted loop playsinline preload="auto" onclick="togglePlayPause()">
+                <source src="صور/video_1.mp4" type="video/mp4">
+            </video>
+
+            <!-- Custom Play/Pause & Volume Controls -->
+            <div class="video-controls-bar">
+                <button type="button" class="control-btn" id="playPauseBtn" onclick="togglePlayPause()" title="Play / Pause">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+
+                <div class="volume-control">
+                    <button type="button" class="control-btn" id="muteBtn" onclick="toggleMute()" title="Mute / Unmute">
+                        <i class="fa-solid fa-volume-xmark"></i>
+                    </button>
+                    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.05" value="0" oninput="changeVolume(this.value)" title="Volume">
+                    <span id="volumePercent" class="volume-percent">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <h1>Making everyday tasks easier</h1>
+        <p>Explore the ultimate ecosystem of artificial intelligence tools designed to accelerate your workflow, automate daily operations, and maximize productivity.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Reality Check Section -->
+        <section class="reality-box" id="reality">
+            <div class="reality-text">
+                <h2>What Happens Without AI?</h2>
+                <p><strong>The Reality Check:</strong> In today's fast-paced digital era, rejecting artificial intelligence means drowning in repetitive manual tasks, prolonged research cycles, and slow code debugging.</p>
+                <p>Without AI assistance, routine workflows take hours instead of seconds. AI bridges the gap between human creativity and execution speed, making professionals exponentially faster and smarter.</p>
+            </div>
+            <div class="reality-highlight-card">
+                <h3><i class="fa-solid fa-gauge-high"></i> Daily Impact Comparison</h3>
+                <ul>
+                    <li><i class="fa-solid fa-check-circle"></i> <span><strong>Research & Summaries:</strong> Cut hours of reading into instant structured takeaways.</span></li>
+                    <li><i class="fa-solid fa-check-circle"></i> <span><strong>Content & Design:</strong> Generate visuals, audio, and drafts in seconds.</span></li>
+                    <li><i class="fa-solid fa-check-circle"></i> <span><strong>Coding & Tasks:</strong> Spot bugs faster and automate repetitive daily routines.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Main Tools Section (Cards Grid) -->
+        <div id="main-grid-view">
+            <h2 class="section-title" id="tools">Top 10 Specialized AI Applications</h2>
+            <div class="tools-grid">
+                
+                <!-- 1. Gemini -->
+                <div class="tool-card" onclick="showDetail('gemini')">
+                    <div>
+                        <i class="fa-solid fa-brain tool-icon"></i>
+                        <h3>1. Google Gemini</h3>
+                        <p>Advanced multimodal reasoning model for daily scheduling, real-time data analysis, and professional task execution.</p>
+                    </div>
+                    <button class="explore-btn">Explore Full Guide &rarr;</button>
+                </div>
+
+                <!-- 2. Midjourney -->
+                <div class="tool-card" onclick="showDetail('midjourney')">
+                    <div>
+                        <i class="fa-solid fa-image tool-icon"></i>
+                        <h3>2. Midjourney</h3>
+                        <p>The premier generative engine for creating hyper-realistic photorealistic digital graphics and UI design mockups.</p>
+                    </div>
+                    <button class="explore-btn">Explore Full Guide &rarr;</button>
+                </div>
+
+                <!-- 3. Runway Gen-3 -->
+                <div class="tool-card" onclick="showDetail('runway')">
+                    <div>
+                        <i class="fa-solid fa-video tool-icon"></i>
+                        <h3>3. Runway Gen-3</h3>
+                        <p>Industry-leading cinematic video generator producing dynamic motion clips and visual effects instantly from text.</p>
+                    </div>
+                    <button class="explore-btn">Explore Full Guide &rarr;</button>
+                </div>
+
+                <!-- 4. ElevenLabs -->
+                <div class="tool-card" onclick="showDetail('elevenlabs')">
+                    <div>
+                        <i class="fa-solid fa-microphone tool-icon"></i>
+                        <h3>4. ElevenLabs</h3>
+                        <p>Ultra-realistic AI voice synthesis, speech generation, and multilingual voice cloning software.</p>
+                    </div>
+                    <button class="explore-btn">Explore Full Guide &rarr;</button>
+                </div>
+
+                <!-- 5. GitHub Copilot -->
+                <div class="tool-card" onclick="showDetail('copilot')">
+                    <div>
+                        <i class="fa-solid fa-code tool-icon"></i>
+                        <h3>5. GitHub Copilot</h3>
+                        <p>AI pair programmer providing instant autocomplete, script optimization, and advanced bug fixing inside IDEs.</p>
+                    </div>
+                    <button class="explore-btn">Explore Full Guide &rarr;</button>
+                </div>
+
+                <!-- 6. ChatGPT -->
+                <div class="tool-card" onclick="showDetail('chatgpt')">
+                    <div>
+                        <i class="fa-solid fa-comments tool-icon"></i>
+                        <h3>6. ChatGPT (GPT-4o)</h3>
+                        <p>Versatile conversational assistant tailored for copywriting, language translation, and brainstorming sessions.</p>
+                    </div>
+                    <button class="explore-btn">Explore Full Guide &rarr;</button>
+                </div>
+
+                <!-- 7. Suno AI -->
+                <div class="tool-card" onclick="showDetail('suno')">
+                    <div>
+                        <i class="fa-solid fa-music tool-icon"></i>
+                        <h3>7. Suno AI</h3>
+                        <p>Generates complete broadcast-quality musical tracks, vocals, and orchestrations from simple prompt inputs.</p>
+                    </div>
+                    <button class="explore-btn">Explore Full Guide &rarr;</button>
+                </div>
+
+                <!-- 8. Notion AI -->
+                <div class="tool-card" onclick="showDetail('notion')">
+                    <div>
+                        <i class="fa-solid fa-box-archive tool-icon"></i>
+                        <h3>8. Notion AI</h3>
+                        <p>Integrated workspace assistant for organizing notes, auto-summarizing documents, and managing tasks.</p>
+                    </div>
+                    <button class="explore-btn">Explore Full Guide &rarr;</button>
+                </div>
+
+                <!-- 9. Perplexity AI -->
+                <div class="tool-card" onclick="showDetail('perplexity')">
+                    <div>
+                        <i class="fa-solid fa-magnifying-glass tool-icon"></i>
+                        <h3>9. Perplexity AI</h3>
+                        <p>AI-powered answer engine delivering factual, real-time research backed by verified web source citations.</p>
+                    </div>
+                    <button class="explore-btn">Explore Full Guide &rarr;</button>
+                </div>
+
+                <!-- 10. Canva Magic Studio -->
+                <div class="tool-card" onclick="showDetail('canva')">
+                    <div>
+                        <i class="fa-solid fa-palette tool-icon"></i>
+                        <h3>10. Canva Magic Studio</h3>
+                        <p>Automated visual design platform for rapid social media banners, presentations, and photo enhancements.</p>
+                    </div>
+                    <button class="explore-btn">Explore Full Guide &rarr;</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Dynamic Detail View Container -->
+        <div id="detail-view">
+            <button class="back-btn" onclick="goHome()"><i class="fa-solid fa-arrow-left"></i> Back to All Tools</button>
+            <div class="detail-content" id="detail-body">
+                <!-- Content injected dynamically via JavaScript -->
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <section class="faq-section" id="faq">
+            <h2 class="section-title">Frequently Asked Questions (Beginner Guide)</h2>
+            
+            <div class="faq-item">
+                <h4>Q1: I am a total beginner. How do I start using these AI tools?</h4>
+                <p>Most tools operate through simple web interfaces. You just type what you want in plain English (called a "prompt"), and the AI executes the task instantly.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Q2: Do I need programming skills to benefit from these platforms?</h4>
+                <p>Not at all! While tools like GitHub Copilot target developers, platforms like Gemini, Midjourney, and ChatGPT are built for everyone to automate everyday tasks.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Q3: Are these platforms free to use?</h4>
+                <p>Almost all of them offer robust free tiers or trial credits, allowing you to test their capabilities before upgrading to professional plans.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 TaskMate. Making everyday tasks easier with Artificial Intelligence.</p>
+    </footer>
+
+    <!-- JavaScript for Backgrounds, Video Controls, Theme Toggle & Dynamic Content -->
+    <script>
+        const imageExtensions = ['.png', '.webp', '.jpeg', '.jpg'];
+
+        function setImageWithBase(imgEl, basePath) {
+            imgEl.style.display = '';
+            imgEl.dataset.base = basePath;
+            imgEl.dataset.extIndex = '0';
+            imgEl.src = basePath + imageExtensions[0];
+        }
+
+        function tryNextExt(imgEl, fallbackId) {
+            const basePath = imgEl.dataset.base;
+            let idx = parseInt(imgEl.dataset.extIndex || '0', 10) + 1;
+
+            if (basePath && idx < imageExtensions.length) {
+                imgEl.dataset.extIndex = String(idx);
+                imgEl.src = basePath + imageExtensions[idx];
+                return;
+            }
+
+            imgEl.style.display = 'none';
+            if (fallbackId) {
+                const fallback = document.getElementById(fallbackId);
+                if (fallback) fallback.style.display = 'inline-flex';
+            }
+        }
+
+        /* Video Player Controls */
+        const videoEl = document.getElementById('showcaseVideo');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumePercent = document.getElementById('volumePercent');
+        let lastVolume = 0.8;
+
+        function updatePlayButtonIcon() {
+            if (videoEl.paused) {
+                playPauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+            } else {
+                playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+            }
+        }
+
+        function togglePlayPause() {
+            if (videoEl.paused) {
+                videoEl.play().then(updatePlayButtonIcon).catch(() => {});
+            } else {
+                videoEl.pause();
+                updatePlayButtonIcon();
+            }
+        }
+
+        function updateVolumeUI(vol, isMuted) {
+            const effectiveVol = isMuted ? 0 : vol;
+            volumeSlider.value = effectiveVol;
+            volumePercent.textContent = Math.round(effectiveVol * 100) + '%';
+
+            if (isMuted || effectiveVol === 0) {
+                muteBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+            } else if (effectiveVol < 0.5) {
+                muteBtn.innerHTML = '<i class="fa-solid fa-volume-low"></i>';
+            } else {
+                muteBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+            }
+        }
+
+        function toggleMute() {
+            if (videoEl.muted || videoEl.volume === 0) {
+                videoEl.muted = false;
+                videoEl.volume = lastVolume > 0 ? lastVolume : 0.8;
+            } else {
+                lastVolume = videoEl.volume;
+                videoEl.muted = true;
+            }
+            updateVolumeUI(videoEl.volume, videoEl.muted);
+        }
+
+        function changeVolume(val) {
+            const numVal = parseFloat(val);
+            videoEl.volume = numVal;
+            if (numVal === 0) {
+                videoEl.muted = true;
+            } else {
+                videoEl.muted = false;
+                lastVolume = numVal;
+            }
+            updateVolumeUI(numVal, videoEl.muted);
+        }
+
+        function startAutoplayAttempt() {
+            videoEl.muted = true;
+            videoEl.defaultMuted = true;
+            videoEl.volume = 0;
+            updateVolumeUI(0, true);
+
+            const playPromise = videoEl.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(() => {
+                    updatePlayButtonIcon();
+                }).catch(() => {
+                    updatePlayButtonIcon();
+                });
+            } else {
+                updatePlayButtonIcon();
+            }
+        }
+
+        videoEl.addEventListener('play', updatePlayButtonIcon);
+        videoEl.addEventListener('pause', updatePlayButtonIcon);
+        videoEl.addEventListener('canplay', () => {
+            if (videoEl.paused) {
+                startAutoplayAttempt();
+            }
+        });
+
+        /* Background & Logo Theme Assets */
+        function applyPageBackground(isLight) {
+            const baseBg = isLight ? 'صور/bg-light' : 'صور/bg-dark';
+            let idx = 0;
+
+            function tryLoadBg() {
+                if (idx >= imageExtensions.length) return;
+                const candidate = baseBg + imageExtensions[idx];
+                const testImg = new Image();
+                testImg.onload = function() {
+                    document.documentElement.style.setProperty('--bg-image', `url('${candidate}')`);
+                };
+                testImg.onerror = function() {
+                    idx++;
+                    tryLoadBg();
+                };
+                testImg.src = candidate;
+            }
+            tryLoadBg();
+        }
+
+        function applyThemeAssets(isLight) {
+            const navLogo = document.getElementById('navLogoImg');
+            if (isLight) {
+                setImageWithBase(navLogo, 'صور/logo-light');
+            } else {
+                setImageWithBase(navLogo, 'صور/logo-dark');
+            }
+            applyPageBackground(isLight);
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeBtn = document.getElementById('themeBtn');
+            const isLight = body.classList.toggle('light-mode');
+
+            applyThemeAssets(isLight);
+
+            if (isLight) {
+                themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i> <span>Dark Mode</span>';
+                localStorage.setItem('theme', 'light');
+            } else {
+                themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i> <span>Light Mode</span>';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const isLight = savedTheme === 'light';
+            if (isLight) {
+                document.body.classList.add('light-mode');
+                document.getElementById('themeBtn').innerHTML = '<i class="fa-solid fa-moon"></i> <span>Dark Mode</span>';
+            }
+            applyThemeAssets(isLight);
+            startAutoplayAttempt();
+        });
+
+        window.addEventListener('load', startAutoplayAttempt);
+
+        /* Dynamic Tools Detail Data */
+        const toolData = {
+            gemini: {
+                title: "Google Gemini",
+                pricing: "Free Tier + Pro Plan",
+                desc: "Google's flagship multimodal AI model designed to understand and combine text, images, code, audio, and video seamlessly. Built directly into the Google ecosystem, it helps you manage emails, summarize long documents, analyze data, and plan daily schedules effortlessly.",
+                features: [
+                    "Native integration with Gmail, Google Docs, Drive, and YouTube",
+                    "Large context window capable of analyzing massive PDFs and codebases",
+                    "Real-time access to up-to-date Google Search information",
+                    "Multimodal image analysis and instant code generation"
+                ],
+                useCases: [
+                    "Summarizing 50-page reports or lengthy email threads in seconds",
+                    "Creating custom weekly study or work schedules",
+                    "Extracting data from uploaded charts and screenshots"
+                ],
+                prompt: "Analyze this weekly schedule and reorganize my tasks by priority, leaving two 45-minute blocks for deep focus work.",
+                link: "https://gemini.google.com"
+            },
+            midjourney: {
+                title: "Midjourney",
+                pricing: "Paid Subscription",
+                desc: "The industry leader in AI art and image synthesis. Midjourney translates natural language descriptions into hyper-realistic photography, intricate digital illustrations, product mockups, and architectural concepts with unmatched lighting and artistic texture.",
+                features: [
+                    "Photorealistic rendering with advanced lighting and camera lens control",
+                    "Style Reference & Character Reference for consistent branding",
+                    "Inpainting (Vary Region) to edit specific parts of an image",
+                    "High-resolution upscaling suitable for print and web UI"
+                ],
+                useCases: [
+                    "Designing modern website hero banners and mobile app mockups",
+                    "Creating custom product photography without a physical studio",
+                    "Generating concept art, logos, and social media visuals"
+                ],
+                prompt: "Minimalist modern workspace desk setup, warm morning sunlight, sleek laptop, coffee mug, photorealistic, 8k resolution --ar 16:9",
+                link: "https://www.midjourney.com"
+            },
+            runway: {
+                title: "Runway Gen-3",
+                pricing: "Free Trial + Paid Plans",
+                desc: "A revolutionary generative video platform capable of producing high-definition, cinematic video clips from text prompts, still images, or existing video footage.",
+                features: [
+                    "Text-to-Video and Image-to-Video generation with realistic physics",
+                    "Motion Brush to animate specific areas of an image",
+                    "Camera control for smooth pans, zooms, and tilts",
+                    "AI background removal and frame interpolation"
+                ],
+                useCases: [
+                    "Creating promotional product videos and social media reels",
+                    "Animating static illustrations or storyboards",
+                    "Generating visual effects for creative video projects"
+                ],
+                prompt: "Cinematic drone shot flying over a futuristic neon city at night, rain reflections on streets, smooth camera motion, 4k.",
+                link: "https://runwayml.com"
+            },
+            elevenlabs: {
+                title: "ElevenLabs",
+                pricing: "Free Tier + Paid Plans",
+                desc: "The most realistic AI voice generator and text-to-speech platform, delivering human-like intonation, emotion, and multilingual voice cloning.",
+                features: [
+                    "Natural-sounding speech synthesis across 29+ languages",
+                    "Instant and professional voice cloning capabilities",
+                    "Fine-grained control over voice stability and expressiveness",
+                    "AI sound effects generator from text prompts"
+                ],
+                useCases: [
+                    "Generating voiceovers for YouTube videos and presentations",
+                    "Creating audiobooks and e-learning narration",
+                    "Dubbing video content into multiple languages"
+                ],
+                prompt: "Welcome to TaskMate, your daily guide to mastering artificial intelligence and automating everyday workflows.",
+                link: "https://elevenlabs.io"
+            },
+            copilot: {
+                title: "GitHub Copilot",
+                pricing: "Free for Students + Paid Plans",
+                desc: "An AI-powered coding assistant integrated directly into your code editor to suggest whole lines or functions, explain complex logic, and accelerate software development.",
+                features: [
+                    "Real-time code autocomplete inside VS Code, JetBrains, and more",
+                    "Inline chat for refactoring, debugging, and writing unit tests",
+                    "Multi-language support across Python, JavaScript, C++, HTML/CSS",
+                    "Context-aware suggestions based on your entire repository"
+                ],
+                useCases: [
+                    "Writing boilerplate code and API integrations rapidly",
+                    "Debugging syntax and runtime errors with instant explanations",
+                    "Learning new programming frameworks through interactive examples"
+                ],
+                prompt: "// Create a responsive JavaScript function that toggles dark and light mode and saves preference to localStorage",
+                link: "https://github.com/features/copilot"
+            },
+            chatgpt: {
+                title: "ChatGPT (GPT-4o)",
+                pricing: "Free Tier + Plus Plan",
+                desc: "OpenAI's versatile conversational AI assistant built for brainstorming, structured writing, data interpretation, and natural problem-solving.",
+                features: [
+                    "Fast multimodal reasoning across text, vision, and voice",
+                    "Custom GPTs tailored for specialized workflows",
+                    "Code interpreter for analyzing CSVs and generating charts",
+                    "Deep web browsing for current information"
+                ],
+                useCases: [
+                    "Drafting professional emails, articles, and marketing copy",
+                    "Translating and refining text across multiple languages",
+                    "Brainstorming project ideas and structured outlines"
+                ],
+                prompt: "Act as a productivity coach and break down my 30-day web development goal into a clear daily checklist.",
+                link: "https://chatgpt.com"
+            },
+            suno: {
+                title: "Suno AI",
+                pricing: "Free Daily Credits + Pro",
+                desc: "An AI music creation studio that generates complete songs—including vocals, lyrics, and instrumentation—in seconds from a simple text description.",
+                features: [
+                    "Full song generation with realistic vocals and harmonies",
+                    "Custom lyrics mode or automatic AI lyric writing",
+                    "Wide range of genres from cinematic orchestral to lo-fi beats",
+                    "Track extension and instrumental-only generation"
+                ],
+                useCases: [
+                    "Creating royalty-free background music for videos and websites",
+                    "Producing custom jingles and podcast intros",
+                    "Experimenting with musical styles and songwriting"
+                ],
+                prompt: "Upbeat modern lo-fi electronic chill beat, smooth synth pads, relaxing study vibe, instrumental.",
+                link: "https://suno.com"
+            },
+            notion: {
+                title: "Notion AI",
+                pricing: "Add-on to Notion Plans",
+                desc: "An intelligent assistant built right into your Notion workspace to summarize notes, extract action items, and organize knowledge bases automatically.",
+                features: [
+                    "Instant Q&A across all your saved Notion pages and databases",
+                    "Automated meeting note summaries and task extraction",
+                    "Tone adjustment, grammar fixing, and translation inside docs",
+                    "Autofill properties in project management tables"
+                ],
+                useCases: [
+                    "Turning messy lecture or meeting notes into clean action plans",
+                    "Managing personal wikis, study trackers, and project roadmaps",
+                    "Drafting structured SOPs and documentation quickly"
+                ],
+                prompt: "Summarize these project notes into 5 key takeaways and create a table of action items with deadlines.",
+                link: "https://www.notion.so/product/ai"
+            },
+            perplexity: {
+                title: "Perplexity AI",
+                pricing: "Free Tier + Pro Plan",
+                desc: "A conversational AI search engine that delivers accurate, real-time answers complete with numbered citations linking directly to original web sources.",
+                features: [
+                    "Live web search with transparent source links for every claim",
+                    "Academic, YouTube, and Reddit focus filters for targeted research",
+                    "Follow-up question threading to dive deeper into complex topics",
+                    "File upload analysis combined with live web verification"
+                ],
+                useCases: [
+                    "Fact-checking technical specifications and recent news",
+                    "Conducting fast literature and market research with citations",
+                    "Comparing software tools and pricing in real time"
+                ],
+                prompt: "Compare the latest AI video generation models in 2026 based on resolution, pricing, and API availability with sources.",
+                link: "https://www.perplexity.ai"
+            },
+            canva: {
+                title: "Canva Magic Studio",
+                pricing: "Free Tier + Canva Pro",
+                desc: "An all-in-one AI-powered visual design suite that simplifies creating presentations, social media graphics, and edited photos without advanced design skills.",
+                features: [
+                    "Magic Design to generate complete presentations and templates from text",
+                    "Magic Eraser and Background Remover for instant photo cleanup",
+                    "Magic Expand to extend image borders seamlessly",
+                    "Magic Switch to resize and translate designs across formats"
+                ],
+                useCases: [
+                    "Designing engaging social media posts and YouTube thumbnails",
+                    "Building polished pitch decks and academic slides in minutes",
+                    "Quickly editing product photos and brand assets"
+                ],
+                prompt: "Create a modern tech presentation slide deck about AI productivity tools with a dark blue and cyan color scheme.",
+                link: "https://www.canva.com"
+            }
+        };
+
+        function showDetail(toolKey) {
+            const tool = toolData[toolKey];
+            if (!tool) return;
+
+            document.getElementById('main-grid-view').style.display = 'none';
+            const detailView = document.getElementById('detail-view');
+            const detailBody = document.getElementById('detail-body');
+
+            detailBody.innerHTML = `
+                <div class="detail-header">
+                    <h2><i class="fa-solid fa-sparkles"></i> ${tool.title}</h2>
+                    <span class="pricing-badge">${tool.pricing}</span>
+                </div>
+                <p>${tool.desc}</p>
+                <div class="detail-grid">
+                    <div class="detail-box">
+                        <h4><i class="fa-solid fa-star"></i> Key Capabilities</h4>
+                        <ul>${tool.features.map(f => `<li>${f}</li>`).join('')}</ul>
+                    </div>
+                    <div class="detail-box">
+                        <h4><i class="fa-solid fa-lightbulb"></i> Best Everyday Use Cases</h4>
+                        <ul>${tool.useCases.map(u => `<li>${u}</li>`).join('')}</ul>
+                    </div>
+                </div>
+                <div class="prompt-box">
+                    <span><i class="fa-solid fa-terminal"></i> Example Prompt to Try:</span>
+                    <code>"${tool.prompt}"</code>
+                </div>
+                <a href="${tool.link}" target="_blank" rel="noopener noreferrer" class="download-link">
+                    Launch ${tool.title} <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            `;
+
+            detailView.style.display = 'block';
+            detailView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function goHome() {
+            document.getElementById('detail-view').style.display = 'none';
+            document.getElementById('main-grid-view').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
